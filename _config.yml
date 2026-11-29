@@ -2,6 +2,9 @@ title: Kevin Ramlal
 description: Rates · Macro · Market microstructure
 # Used by jekyll-seo-tag for the home page <title> ("Kevin Ramlal | ...").
 tagline: Rates, macro and market microstructure
+# Google Search Console ownership check (rendered by jekyll-seo-tag as <meta name="google-site-verification">).
+webmaster_verifications:
+  google: 3UytYlMeq-hvNV9I5ZeReBAkZ6OIaox0PgvIl8mOAvA
 social:
   name: Kevin Ramlal
   links:
