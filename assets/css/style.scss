@@ -16,8 +16,10 @@
   --accent-hover: #143959;
   --accent-soft: #e7eef5;
   --shadow: 0 1px 2px rgba(20, 30, 45, .04), 0 4px 16px rgba(20, 30, 45, .05);
+  --brand: #267cb9;
   --radius: 12px;
-  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --display: Oxanium, "Segoe UI", system-ui, sans-serif;
+  --brand-font: Orbitron, Oxanium, "Segoe UI", system-ui, sans-serif;
   --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
@@ -33,6 +35,7 @@
   --accent: #86b6e3;
   --accent-hover: #b0d0ee;
   --accent-soft: #1a2a3a;
+  --brand: #4aa8ff;
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 16px rgba(0, 0, 0, .25);
 }
 
@@ -68,10 +71,10 @@ a {
 a:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
 
 h1, h2, h3, h4 {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-weight: 600;
   line-height: 1.25;
-  letter-spacing: -.01em;
+  letter-spacing: .005em;
   color: var(--text);
   margin: 2em 0 .6em;
 }
@@ -130,11 +133,12 @@ small { font-size: .85em; color: var(--muted); }
 }
 .identity-text { display: flex; flex-direction: column; gap: 2px; }
 .name {
-  font-family: var(--serif);
-  font-size: 1.5rem;
+  font-family: var(--brand-font);
+  font-size: 1.3rem;
   font-weight: 700;
-  letter-spacing: -.01em;
-  line-height: 1.2;
+  letter-spacing: .02em;
+  line-height: 1.25;
+  color: var(--brand);
 }
 .tagline { color: var(--muted); font-size: .9rem; }
 
@@ -194,7 +198,7 @@ small { font-size: .85em; color: var(--muted); }
 }
 
 .lede {
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-size: 1.3rem;
   line-height: 1.55;
   color: var(--text);
@@ -223,7 +227,7 @@ a.card:hover {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.2rem;
   font-weight: 600;
   line-height: 1.3;
@@ -264,8 +268,8 @@ a.card:hover .card-title .icon { transform: translateX(3px); }
 // Posts
 // ---------------------------------------------------------------------------
 .post-header { margin-bottom: 2.2em; padding-bottom: 1.8em; border-bottom: 1px solid var(--rule); }
-.post-title { font-size: 2.5rem; line-height: 1.15; margin: 0 0 .4em; }
-.standfirst { font-family: var(--serif); font-size: 1.25rem; line-height: 1.5; color: var(--muted); margin: 0; }
+.post-title { font-family: var(--brand-font); font-size: 2.05rem; font-weight: 700; line-height: 1.25; letter-spacing: .01em; margin: 0 0 .5em; }
+.standfirst { font-family: var(--sans); font-size: 1.25rem; line-height: 1.5; color: var(--muted); margin: 0; }
 
 .post-footer {
   margin-top: 3em;
@@ -317,7 +321,7 @@ blockquote {
   background: var(--accent-soft);
   border-radius: 0 10px 10px 0;
   color: var(--text);
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-size: 1.1rem;
 }
 blockquote p:last-child { margin-bottom: 0; }
@@ -370,7 +374,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 4
   .sidebar { position: static; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--rule); }
   .identity { flex-direction: row; align-items: center; }
   .avatar { width: 56px; height: 56px; box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--rule); }
-  .name { font-size: 1.25rem; }
+  .name { font-size: 1.1rem; }
   .nav { flex-direction: row; flex-wrap: wrap; gap: 6px; }
   .nav-group { flex-direction: row; flex-wrap: wrap; gap: 6px; }
   .nav-label, .copyright { display: none; }
@@ -379,7 +383,7 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 4
   .nav-elsewhere .nav-link span:not(.nav-ext) { display: none; }
   .nav-elsewhere .nav-ext { display: none; }
   h1 { font-size: 1.9rem; }
-  .post-title { font-size: 1.95rem; }
+  .post-title { font-size: 1.55rem; }
   .lede { font-size: 1.15rem; }
   .card-logo { width: 64px; height: 52px; }
   table { display: block; overflow-x: auto; }

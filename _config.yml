@@ -1,5 +1,12 @@
 title: Kevin Ramlal
 description: Rates · Macro · Market microstructure
+# Used by jekyll-seo-tag for the home page <title> ("Kevin Ramlal | ...").
+tagline: Rates, macro and market microstructure
+social:
+  name: Kevin Ramlal
+  links:
+    - https://github.com/kevinramlal
+    - https://www.linkedin.com/in/kevinramlal/
 author: Kevin Ramlal
 url: https://kevinramlal.github.io
 logo: /assets/img/profile.png
