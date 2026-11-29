@@ -2,3 +2,7 @@ _site
 .sass-cache
 Gemfile.lock
 *.gem
+
+# Unpublished drafts stay local (the repo is public)
+_drafts/
+.jekyll-cache
