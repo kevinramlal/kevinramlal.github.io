@@ -6,11 +6,12 @@ Personal site, built with Jekyll and served by GitHub Pages from `master`. Live 
 
 | Path | What it is |
 |---|---|
-| `_config.yml` | Site settings, sidebar links (`nav`) and per-section defaults (archive banner, roadmap/Q-Book headers) |
-| `_layouts/default.html` | The one page layout. The sidebar logo, tagline and links come from `page.header_logo`, `page.header_tagline` and `page.nav`, falling back to the site values |
-| `_layouts/post.html` | Blog posts (anything in `_posts/`) |
-| `_includes/mathjax.html` | MathJax 3, loaded only on pages with `mathjax: true` |
-| `_sass/`, `assets/` | Styles (based on the GitHub "minimal" theme, vendored), fonts, images |
+| `_config.yml` | Site settings, sidebar links (`nav`, `elsewhere`) and per-section defaults (archive banner, `section_title` + `section_nav` for the roadmap and Q-Book) |
+| `_layouts/default.html` | The one page layout: sidebar (top bar on phones) + content |
+| `_layouts/post.html` | Blog posts (anything in `_posts/`), served at `/writing/<slug>/` |
+| `_includes/` | `mathjax.html` (MathJax 3, only on pages with `mathjax: true`), `icon.html` (inline SVG icons), `nav-link.html` |
+| `assets/css/style.scss` | All styles: colour tokens with light and dark mode, layout, cards, prose. Fonts: Inter + Source Serif 4 (Google Fonts) |
+| `_drafts/` | Unpublished drafts. Git-ignored on purpose: the repo is public. Preview with `jekyll serve --drafts` |
 | `archive/` | The 2020 Market Making Roadmap articles and Q-Book. Old URLs redirect here |
 
 ## Writing a post

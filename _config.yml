@@ -21,16 +21,28 @@ exclude:
   - Gemfile.lock
   - vendor
 
-# Links shown in the sidebar on every page that doesn't set its own `nav`.
+# Sidebar links. Sections (e.g. the archive) can add their own group with `section_title` + `section_nav`.
 nav:
+  - title: Home
+    url: /
+    icon: home
   - title: About
     url: /about.html
+    icon: user
   - title: Archive
     url: /archive/
+    icon: archive
+
+elsewhere:
   - title: GitHub
     url: https://github.com/kevinramlal
+    icon: github
   - title: LinkedIn
     url: https://www.linkedin.com/in/kevinramlal/
+    icon: linkedin
+  - title: RSS
+    url: /feed.xml
+    icon: rss
 
 defaults:
   - scope:
@@ -51,24 +63,26 @@ defaults:
       path: "archive/roadmap"
     values:
       mathjax: true
-      header_logo: /archive/roadmap/roadmap-logo.png
-      header_tagline: A resource for introductory market making and market microstructure theory
-      nav:
-        - title: Roadmap contents
+      section_title: Market Making Roadmap
+      section_nav:
+        - title: Contents
           url: /archive/roadmap/
-        - title: Archive
-          url: /archive/
-        - title: Home
-          url: /
+        - title: Introducing the Roadmap
+          url: /archive/roadmap/introducing-the-roadmap.html
+        - title: What is a market maker?
+          url: /archive/roadmap/market-making.html
+        - title: Liquidity and microstructure
+          url: /archive/roadmap/liquidity-and-microstructure.html
+        - title: Price discovery
+          url: /archive/roadmap/price-discovery.html
+        - title: Limit order books
+          url: /archive/roadmap/limit-order-books.html
   - scope:
       path: "archive/qbook"
     values:
-      header_logo: /archive/qbook/qbook-logo.jpg
-      header_tagline: Limit order book simulator
-      nav:
+      section_title: Q-Book
+      section_nav:
+        - title: Overview
+          url: /archive/qbook/
         - title: Q-Book on GitHub
           url: https://github.com/kevinramlal/Q-Book
-        - title: Archive
-          url: /archive/
-        - title: Home
-          url: /

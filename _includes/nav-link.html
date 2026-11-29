@@ -1,0 +1,12 @@
+{%- assign link = include.link -%}
+{%- assign external = false -%}
+{%- if link.url contains '://' -%}{%- assign external = true -%}{%- endif -%}
+{%- if external -%}{%- assign href = link.url -%}{%- else -%}{%- assign href = link.url | relative_url -%}{%- endif -%}
+{%- assign active = false -%}
+{%- if page.url == link.url -%}{%- assign active = true -%}{%- endif -%}
+{%- if include.top and link.url != '/' -%}{%- if page.url contains link.url -%}{%- assign active = true -%}{%- endif -%}{%- endif -%}
+<a class="nav-link{% if active %} is-active{% endif %}" href="{{ href }}"{% if active %} aria-current="page"{% endif %}{% if external %} rel="noopener"{% endif %}>
+  {%- if link.icon -%}{% include icon.html name=link.icon %}{%- endif -%}
+  <span>{{ link.title }}</span>
+  {%- if external -%}<span class="nav-ext">{% include icon.html name="external" %}</span>{%- endif -%}
+</a>
