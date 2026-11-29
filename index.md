@@ -1,5 +1,5 @@
 ---
-title: Home
+description: "Kevin Ramlal writes about rates, macro and market microstructure, and builds open-source tools for working with rates and macro data."
 ---
 
 <p class="eyebrow">Hello</p>

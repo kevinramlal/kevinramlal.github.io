@@ -10,7 +10,7 @@ Personal site, built with Jekyll and served by GitHub Pages from `master`. Live 
 | `_layouts/default.html` | The one page layout: sidebar (top bar on phones) + content |
 | `_layouts/post.html` | Blog posts (anything in `_posts/`), served at `/writing/<slug>/` |
 | `_includes/` | `mathjax.html` (MathJax 3, only on pages with `mathjax: true`), `icon.html` (inline SVG icons), `nav-link.html` |
-| `assets/css/style.scss` | All styles: colour tokens with light and dark mode, layout, cards, prose. Fonts: Inter + Source Serif 4 (Google Fonts) |
+| `assets/css/style.scss` | All styles: colour tokens with light and dark mode, layout, cards, prose. Fonts: Oxanium (headings, name) + Inter (body), from Google Fonts. Name colour = `--brand` |
 | `_drafts/` | Unpublished drafts. Git-ignored on purpose: the repo is public. Preview with `jekyll serve --drafts` |
 | `archive/` | The 2020 Market Making Roadmap articles and Q-Book. Old URLs redirect here |
 
