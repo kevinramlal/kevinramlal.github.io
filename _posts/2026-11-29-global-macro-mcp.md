@@ -2,6 +2,7 @@
 title: "A macro desk in my pocket: building global-macro-mcp"
 description: "What I'm building: an open-source connector that gives Claude yield curves, overnight fixings and central bank rates on my phone, designed to work alongside Interactive Brokers and FRED."
 tags: [claude, mcp, rates, macro]
+last_modified_at: 2026-12-05
 ---
 
 Many of us have great setups at our desks and inside our firms. Lately I've been working on a different question: how much of that can I get on my phone?
@@ -44,6 +45,11 @@ Each one serves what it's best at, and Claude combines them in one answer:
 | US CPI, PCE, payrolls, breakevens, credit spreads | FRED |
 | My positions, futures and option prices | Interactive Brokers |
 
+<figure class="figure">
+{% include diagrams/connectors.svg %}
+<figcaption>Each connector serves what it's best at. Claude puts the pieces together into one answer.</figcaption>
+</figure>
+
 I didn't plan it that way at first. My early versions served FRED data themselves, and I spent a fair amount of time handling API keys. Then I found the St. Louis Fed already runs an official connector: you sign up once and there's no key to copy. Using it beat every design I'd tried, so I deleted my FRED code. The same thinking applies to IBKR. Its connector already does accounts and prices well, so mine doesn't touch them.
 
 The result works like a small macro analyst in my pocket. I can ask:
@@ -58,11 +64,17 @@ Claude gets the futures from the broker and the SOFR fixing and the curve from m
 
 **Publishers' websites have quirks.** The US Treasury's site answered in about 0.3 seconds, unless the request's identifying string included a contact web address, in which case it took 17 seconds every time. The ECB quietly moved euro area inflation to a new dataset, and the old codes simply stopped updating in December 2025. Nothing failed with an error; the series just went stale. Now I check that every series is up to date before each release.
 
+The first week of December brought two more. The Bank of England publishes the current month's curves in one file and older months in separate archives, so on 1 December every November date dropped out of my connector's history. And the Treasury's curve feed returned "not found" errors from 2 December before coming back a few days later. Both are on the fix list: read the archives too, and when a publisher is down, return the last good curve clearly marked as stale instead of nothing.
+
 **One slow source shouldn't freeze the rest.** In an early version, a single source that stopped answering made a "what moved" question take over a minute. Now a source that times out is skipped for a couple of minutes, so one bad source costs one wait, and the answer explains what's missing instead of hanging.
+
+**The tools should talk like a desk and leave the story to Claude.** The first answers were correct, but they didn't read the way a desk talks. So I wrote a short style guide for the connector's own output. The first line says what the number is and the date it refers to: the data's date, not today's. Changes are in basis points, with the date they're measured from ("since 18 Nov"). Spreads use the names a desk uses, like 2s10s and 5s30s. And there are no adjectives or causes: no "surged", no "because of". The connector reports the numbers and Claude does the interpreting. I also taught its search the words traders actually type. "Base rate" and "fed funds" now find the right series, and "2s10s", "gilts" or "SONIA OIS" point Claude to the curve tool instead of returning nothing.
 
 ## What's next
 
 - **Rates calculators:** turning a futures strip into a meeting-by-meeting path, carry and DV01, done properly so Claude doesn't have to improvise.
+- **Failing gracefully:** when a publisher is down, the last good value, clearly marked as stale, rather than an error.
+- **Repo and collateral:** US general collateral rates are in; UK and euro repo data are next.
 - **Positioning and supply:** CFTC futures positioning and Treasury auctions.
 - **More central banks:** the rest of the G7, so "what's priced across the developed world" is one question.
 
