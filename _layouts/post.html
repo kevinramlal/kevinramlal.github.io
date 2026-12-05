@@ -8,6 +8,9 @@ layout: default
     <p class="eyebrow">
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
       <span aria-hidden="true">·</span> {{ minutes }} min read
+      {%- if page.last_modified_at %}
+      <span aria-hidden="true">·</span> <span class="updated">Updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%-d %B %Y" }}</time></span>
+      {%- endif %}
     </p>
     <h1 class="post-title">{{ page.title }}</h1>
     {% if page.description %}<p class="standfirst">{{ page.description }}</p>{% endif %}

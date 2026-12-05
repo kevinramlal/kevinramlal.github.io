@@ -1,0 +1,47 @@
+<svg class="diagram" viewBox="0 0 680 290" role="img" aria-labelledby="dg-connectors-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="dg-connectors-title">Three connectors feed Claude, which returns one sourced answer on the phone</title>
+  <defs>
+    <marker id="dg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" class="dg-arrowhead"/>
+    </marker>
+  </defs>
+
+  <!-- sources -->
+  <g>
+    <rect x="8" y="10" width="210" height="72" rx="10" class="dg-box"/>
+    <text x="26" y="40" class="dg-title">Interactive Brokers</text>
+    <text x="26" y="62" class="dg-sub">your positions, futures prices</text>
+  </g>
+  <g>
+    <rect x="8" y="109" width="210" height="72" rx="10" class="dg-box"/>
+    <text x="26" y="139" class="dg-title">FRED</text>
+    <text x="26" y="161" class="dg-sub">inflation, jobs, growth, credit</text>
+  </g>
+  <g>
+    <rect x="8" y="208" width="210" height="72" rx="10" class="dg-box dg-accent"/>
+    <text x="26" y="238" class="dg-title dg-brand">global-macro-mcp</text>
+    <text x="26" y="260" class="dg-sub">curves, fixings, policy rates</text>
+  </g>
+
+  <!-- arrows into Claude -->
+  <path d="M218 46 C 255 46, 255 128, 288 128" class="dg-line" marker-end="url(#dg-arrow)"/>
+  <path d="M218 145 L 288 145" class="dg-line" marker-end="url(#dg-arrow)"/>
+  <path d="M218 244 C 255 244, 255 162, 288 162" class="dg-line dg-line-accent" marker-end="url(#dg-arrow)"/>
+
+  <!-- Claude -->
+  <rect x="290" y="100" width="136" height="90" rx="12" class="dg-box dg-strong"/>
+  <text x="358" y="141" text-anchor="middle" class="dg-title">Claude</text>
+  <text x="358" y="163" text-anchor="middle" class="dg-sub">combines them</text>
+
+  <path d="M426 145 L 496 145" class="dg-line" marker-end="url(#dg-arrow)"/>
+
+  <!-- phone -->
+  <rect x="500" y="40" width="150" height="210" rx="22" class="dg-box dg-strong"/>
+  <rect x="555" y="52" width="40" height="5" rx="2.5" class="dg-notch"/>
+  <text x="575" y="112" text-anchor="middle" class="dg-title">One answer</text>
+  <text x="575" y="138" text-anchor="middle" class="dg-sub">sourced and dated,</text>
+  <text x="575" y="156" text-anchor="middle" class="dg-sub">sized for a phone</text>
+  <rect x="522" y="178" width="106" height="6" rx="3" class="dg-bar"/>
+  <rect x="522" y="192" width="84" height="6" rx="3" class="dg-bar"/>
+  <rect x="522" y="206" width="96" height="6" rx="3" class="dg-bar"/>
+</svg>

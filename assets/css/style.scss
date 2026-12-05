@@ -392,3 +392,23 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: 4
   .sidebar, .archive-note { display: none; }
   .shell { display: block; padding: 0; }
 }
+
+// ---------------------------------------------------------------------------
+// Figures and inline SVG diagrams (colours follow the light/dark tokens)
+// ---------------------------------------------------------------------------
+.figure { margin: 2em 0; }
+.figure svg { display: block; width: 100%; height: auto; }
+.figure figcaption { margin-top: 10px; font-size: .85rem; color: var(--faint); }
+
+.diagram .dg-box { fill: var(--surface); stroke: var(--rule); stroke-width: 1.5; }
+.diagram .dg-strong { stroke: var(--muted); }
+.diagram .dg-accent { stroke: var(--brand); stroke-width: 2; }
+.diagram .dg-title { font: 600 15px var(--sans); fill: var(--text); }
+.diagram .dg-brand { fill: var(--brand); }
+.diagram .dg-sub { font: 400 12.5px var(--sans); fill: var(--muted); }
+.diagram .dg-line { fill: none; stroke: var(--faint); stroke-width: 1.6; }
+.diagram .dg-line-accent { stroke: var(--brand); }
+.diagram .dg-arrowhead { fill: var(--faint); }
+.diagram .dg-notch, .diagram .dg-bar { fill: var(--rule); }
+
+.updated { text-transform: none; letter-spacing: 0; font-weight: 500; }
