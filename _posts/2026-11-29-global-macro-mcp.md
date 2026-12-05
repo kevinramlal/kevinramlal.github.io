@@ -1,15 +1,15 @@
 ---
 title: "A macro desk in my pocket: building global-macro-mcp"
-description: "What I'm building: an open-source connector that gives Claude yield curves, overnight fixings and central bank rates on my phone, designed to work alongside Interactive Brokers and FRED."
+description: "What I'm building: a free connector that brings rates data from the publishers into Claude, and a skill that turns it into a personal macro analyst on my phone."
 tags: [claude, mcp, rates, macro]
 last_modified_at: 2026-12-05
 ---
 
-Many of us have great setups at our desks and inside our firms. Lately I've been working on a different question: how much of that can I get on my phone?
+On a trading desk, staying on top of markets and research is the easy part: four to six screens, half of them Bloomberg. But my questions about macro tend to show up away from the desk, on the commute or at home. Lately I've been working on bringing that information into a Claude chat, where I can get at it easily and talk it through.
 
-I use Claude on my phone a lot: walking to work, waiting for a coffee, or when a data print drops and I'm nowhere near a screen. For macro and rates questions it kept hitting the same wall. *Where's SOFR against the policy rate? How much has the curve steepened since the last FOMC? What did gilts do while I was on the Tube?* These are simple questions, but the answers live in a dozen places, and a chat app can't see any of them.
+I use Claude on my phone a lot: walking to work, waiting for a coffee, or when a data print drops and I'm nowhere near a screen (top 5 trader sin, I know). For macro and rates questions it kept hitting the same wall. *Where's SOFR against the policy rate? How much has the curve steepened since the last FOMC? What did gilts do while I was on the Tube?* These are simple questions, but the answers live in a dozen places. Bloomberg is a great tool, but not everyone has access to a terminal.
 
-So I'm building a connector that lets it.
+So I'm building two things: a connector that gives Claude free, public rates data straight from the publishers, and a skill that teaches Claude how to combine it with other tools, so it works like a personal macro analyst.
 
 ## What it is
 
@@ -57,6 +57,8 @@ The result works like a small macro analyst in my pocket. I can ask:
 > *"Pull my SR3 strip from IBKR, turn it into implied rates and compare it with SOFR today."*
 
 Claude gets the futures from the broker and the SOFR fixing and the curve from my connector, then puts them together into one sourced answer, usually within seconds.
+
+**The skill is the other half.** A connector gives Claude data; a skill tells it how to use it. Mine is a set of instructions for reading macro news like an analyst: what kind of shock it is, what was already priced, how it passes through to rates, and what would confirm it across other markets. It knows which connector answers what, and when an answer needs one you haven't added, such as FRED or your broker, it tells you which one and what it would bring. Answers stay short, sourced and read-only.
 
 ## What I've learned so far
 
